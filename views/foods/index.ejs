@@ -3,27 +3,27 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Foods</title>
     <link rel="stylesheet" href="/stylesheets/style.css" />
-    <title>Foods App</title>
   </head>
   <body>
-    <div class="index-header-div">
-      <h1>All Foods</h1> 
-      <a class="add-food" href="/users/<%= userId %>/foods/new">Add Food</a>
-    </div>
-
+    <a href="/">Home</a>
+    <h1>Foods</h1>
     <ul>
-      <% foods.forEach((food) => { %>
+      <% foods.forEach(food => { %>
         <li>
-          <a class="food-cards" href="/users/<%= userId %>/foods/<%= food._id %>">
-            <%= food.name %> - <%= food.description %>
-            <% if (food.image) { %>
-              <br>
-              <img src="/uploads/<%= food.image %>" alt="<%= food.name %>" class="food-pic1">
-            <% } %>
-          </a>
+          <a href="/users/<%= food.user %>/foods/<%= food._id %>"><%= food.name %></a>
+
+          <% if (user && user._id.toString() === food.user.toString()) { %>
+            <a href="/users/<%= food.user %>/foods/<%= food._id %>/edit">Edit</a>
+            <form action="/users/<%= food.user %>/foods/<%= food._id %>?_method=DELETE" method="POST" style="display:inline;">
+              <button type="submit">Delete</button>
+            </form>
+          <% } %>
         </li>
       <% }) %>
     </ul>
+
+    <a href="/users/<%= user._id %>/foods">Back to My Pantry</a>
   </body>
 </html>

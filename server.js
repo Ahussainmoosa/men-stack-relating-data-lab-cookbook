@@ -16,6 +16,7 @@ const passUserToView = require("./middleware/pass-user-to-view.js");
 // Controllers
 const authController = require('./controllers/auth.js');
 const foodsController = require('./controllers/foods.js');
+const usersController = require('./controllers/user.js');
 
 // Set the port from environment variable or default to 3000
 const port = process.env.PORT ? process.env.PORT : '3000';
@@ -29,6 +30,7 @@ mongoose.connection.on('connected', () => {
 // MIDDLEWARE
 //
 // Middleware to parse URL-encoded data from forms
+app.use(express.static('public'));
 app.use(express.urlencoded({ extended: false }));
 // Middleware for using HTTP verbs such as PUT or DELETE
 app.use(methodOverride('_method'));
@@ -46,6 +48,7 @@ app.use(
 );
 app.use(passUserToView);
 
+
 // PUBLIC
 app.get('/', (req, res) => {
   res.render('index.ejs');
@@ -55,6 +58,7 @@ app.use('/auth', authController);
 // PRIVATE
 app.use(isSignedIn);
 app.use('/foods', foodsController);
+app.use('/users',usersController);
 app.use('/users/:userId/foods', foodsController);
 app.use('/uploads', express.static('uploads'));
 

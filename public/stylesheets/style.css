@@ -1,0 +1,136 @@
+body {
+  font-family: Arial, sans-serif;
+  background-color: #f7f7f7;
+  margin: 0;
+  padding: 0;
+  color: #333;
+}
+
+h1, h2, h3 {
+  margin-top: 0;
+}
+
+a {
+  text-decoration: none;
+  color: #007bff;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+nav {
+  background-color: #333;
+  padding: 10px 20px;
+  display: flex;
+  gap: 15px;
+}
+
+nav a {
+  color: white;
+  font-weight: bold;
+}
+
+nav a:hover {
+  opacity: 0.85;
+}
+
+.foods-details,
+.foods-list,
+.auth-container,
+.page-container {
+  max-width: 900px;
+  margin: 30px auto;
+  padding: 20px;
+  background-color: white;
+  border-radius: 6px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+/*index.ejs*/
+.foods-list ul {
+  list-style: none;
+  padding-left: 0;
+}
+
+.foods-list li {
+  padding: 10px 0;
+  border-bottom: 1px solid #ddd;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.foods-list li:last-child {
+  border-bottom: none;
+}
+
+button,
+.edit-link,
+.add-foods,
+.delete-button {
+  padding: 6px 12px;
+  border-radius: 4px;
+  border: none;
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: bold;
+}
+
+.add-foods {
+  background-color: #28a745;
+  color: white;
+}
+
+.edit-link {
+  background-color: #007bff;
+  color: white;
+  padding: 6px 10px;
+}
+
+.delete-button {
+  background-color: #dc3545;
+  color: white;
+}
+
+button:hover,
+.edit-link:hover,
+.add-foods:hover,
+.delete-button:hover {
+  opacity: 0.85;
+}
+
+/*show.ejs*/
+.foods-details img {
+  max-width: 100%;
+  margin: 10px 0;
+  border-radius: 4px;
+}
+
+.foods-actions {
+  margin-top: 15px;
+  display: flex;
+  gap: 10px;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="password"],
+textarea,
+select {
+  padding: 8px 10px;
+  border-radius: 4px;
+  border: 1px solid #ccc;
+  width: 100%;
+  font-size: 1rem;
+  margin-bottom: 10px;
+}
+
+a.view-users {
+  color: #17a2b8;
+  font-weight: bold;
+}
+
+a.view-users:hover {
+  text-decoration: underline;
+}
